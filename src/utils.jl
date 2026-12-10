@@ -41,7 +41,6 @@ end
 function format_json_data(data::Vector{Any})
     isempty(data) && return data
     T = mapreduce(typeof, (S, T) -> Union{S,T}, data)
-    T === Any && return data
     return format_json_data(convert(Vector{T}, data))
 end
 
