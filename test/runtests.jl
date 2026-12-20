@@ -24,6 +24,14 @@ POSTERIOR_DB_PATH = get(ENV, "POSTERIOR_DB_PATH", "")
                 "Matrix{Float64}" => [randn(3), randn(3)],
                 "Array{Float64,3}" =>
                     [[randn(4), randn(4), randn(4)], [randn(4), randn(4), randn(4)]],
+                # the trailing space in the key is intentional - it avoids collision with
+                # the test cases above.
+                "Matrix{Float64} " => [[1, 2.5, 3], [4, 5, 6]],
+                "Matrix{Union{Nothing,Float64}}" => [[nothing, 1, 2.5], [3, 4, 5]],
+                "Array{Float64,3} " => [
+                    [[1, 2.5, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+                    [[13, 14, 15, 16], [17, 18, 19, 20], [21, 22, 23, 24]],
+                ],
             )
             sample_dict = merge(
                 sample_dict,
